@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "Code for: When is linear discriminant analysis Bayes-optimal? Exact conditions under location shifts"
+authors:
+  - name: "The authors"
+license: MIT
+preferred-citation:
+  type: article
+  title: "When is linear discriminant analysis Bayes-optimal? Exact conditions under location shifts"
+  authors:
+    - name: "The authors"
+  journal: "Submitted"
+  year: 2026

@@ -1,0 +1,12 @@
+{
+ "platform": "macOS-26.6.2-x86_64-i386-64bit",
+ "machine": "x86_64",
+ "python": "3.11.0",
+ "numpy": "1.26.4",
+ "scipy": "1.17.1",
+ "sklearn": "1.9.1",
+ "cores": 9,
+ "R": 500,
+ "B": 199,
+ "minutes": 185.1
+}

@@ -1,0 +1,323 @@
+[
+ {
+  "dataset": "adult",
+  "n": 1000,
+  "minority": 239,
+  "vars": [
+   "age",
+   "hours-per-week",
+   "capital-gain"
+  ],
+  "logs": [],
+  "p_shift": 0.001,
+  "p_ellip": 0.002,
+  "z": 19.81439316685222
+ },
+ {
+  "dataset": "breast_cancer_wisconsin_diagnostic",
+  "n": 569,
+  "minority": 212,
+  "vars": [
+   "perimeter_worst",
+   "n_concave_worst",
+   "radius_worst"
+  ],
+  "logs": [
+   "perimeter_worst",
+   "radius_worst"
+  ],
+  "p_shift": 0.001,
+  "p_ellip": 0.002,
+  "z": 12.062070423118628
+ },
+ {
+  "dataset": "bupa",
+  "n": 345,
+  "minority": 169,
+  "vars": [
+   "Gammagt",
+   "Mcv",
+   "Sgot"
+  ],
+  "logs": [
+   "Gammagt",
+   "Sgot"
+  ],
+  "p_shift": 0.001,
+  "p_ellip": 0.002,
+  "z": 7.003465294122803
+ },
+ {
+  "dataset": "churn",
+  "n": 1000,
+  "minority": 141,
+  "vars": [
+   "total day minutes",
+   "total day charge",
+   "number vmail messages"
+  ],
+  "logs": [],
+  "p_shift": 0.001,
+  "p_ellip": 0.002,
+  "z": 22.261070912904398
+ },
+ {
+  "dataset": "clean1",
+  "n": 476,
+  "minority": 207,
+  "vars": [
+   "molecule_name",
+   "f36",
+   "f163"
+  ],
+  "logs": [
+   "f163"
+  ],
+  "p_shift": 0.001,
+  "p_ellip": 0.002,
+  "z": 13.140519208863324
+ },
+ {
+  "dataset": "clean2",
+  "n": 1000,
+  "minority": 154,
+  "vars": [
+   "molecule_name",
+   "f126",
+   "f163"
+  ],
+  "logs": [
+   "f163"
+  ],
+  "p_shift": 0.001,
+  "p_ellip": 0.002,
+  "z": 38.10368331285205
+ },
+ {
+  "dataset": "credit_approval_australia",
+  "n": 690,
+  "minority": 307,
+  "vars": [
+   "attribute_11",
+   "attribute_8",
+   "attribute_3"
+  ],
+  "logs": [],
+  "p_shift": 0.001,
+  "p_ellip": 0.002,
+  "z": 51.72878389425655
+ },
+ {
+  "dataset": "credit_approval_germany",
+  "n": 1000,
+  "minority": 300,
+  "vars": [
+   "credit_duration",
+   "credit_height",
+   "age"
+  ],
+  "logs": [
+   "credit_duration",
+   "credit_height",
+   "age"
+  ],
+  "p_shift": 0.002,
+  "p_ellip": 0.002,
+  "z": 6.12528694309424
+ },
+ {
+  "dataset": "dis",
+  "n": 1000,
+  "minority": 15,
+  "vars": [
+   "TSH",
+   "TT4",
+   "T4U"
+  ],
+  "logs": [],
+  "p_shift": 0.004,
+  "p_ellip": 0.002,
+  "z": 4.427141122495596
+ },
+ {
+  "dataset": "haberman",
+  "skip": "fewer than three continuous variables"
+ },
+ {
+  "dataset": "heart_disease_cleveland",
+  "n": 303,
+  "minority": 139,
+  "vars": [
+   "maximum_exercise_heart_rate",
+   "exercise_st_depression",
+   "age"
+  ],
+  "logs": [],
+  "p_shift": 0.001,
+  "p_ellip": 0.002,
+  "z": 17.771420758083504
+ },
+ {
+  "dataset": "horse_colic_surgery",
+  "n": 269,
+  "minority": 107,
+  "vars": [
+   "heart_rate",
+   "respiratory_rate",
+   "red_blood_cell_count"
+  ],
+  "logs": [
+   "heart_rate",
+   "respiratory_rate"
+  ],
+  "p_shift": 0.001,
+  "p_ellip": 0.002,
+  "z": 7.23077005301977
+ },
+ {
+  "dataset": "hypothyroid",
+  "n": 1000,
+  "minority": 48,
+  "vars": [
+   "TSH",
+   "T3",
+   "TBG"
+  ],
+  "logs": [],
+  "p_shift": 0.001,
+  "p_ellip": 0.002,
+  "z": 6.359680616384126
+ },
+ {
+  "dataset": "ionosphere",
+  "n": 351,
+  "minority": 126,
+  "vars": [
+   "2",
+   "4",
+   "6"
+  ],
+  "logs": [],
+  "p_shift": 0.001,
+  "p_ellip": 0.002,
+  "z": 60.347811361891466
+ },
+ {
+  "dataset": "irish",
+  "skip": "fewer than three continuous variables"
+ },
+ {
+  "dataset": "magic",
+  "n": 1000,
+  "minority": 352,
+  "vars": [
+   "FAlpha",
+   "FWidth",
+   "FLength"
+  ],
+  "logs": [
+   "FLength"
+  ],
+  "p_shift": 0.001,
+  "p_ellip": 0.002,
+  "z": 97.87625057263332
+ },
+ {
+  "dataset": "phoneme",
+  "n": 1000,
+  "minority": 293,
+  "vars": [
+   "Aa",
+   "Dcl",
+   "Iy"
+  ],
+  "logs": [],
+  "p_shift": 0.001,
+  "p_ellip": 0.002,
+  "z": 79.19465276130086
+ },
+ {
+  "dataset": "profb",
+  "n": 672,
+  "minority": 224,
+  "vars": [
+   "Pointspread",
+   "Underdog_Points",
+   "Favorite_Points"
+  ],
+  "logs": [],
+  "p_shift": 0.001,
+  "p_ellip": 0.002,
+  "z": 5.525122863775589
+ },
+ {
+  "dataset": "saheart",
+  "n": 462,
+  "minority": 160,
+  "vars": [
+   "Age",
+   "Ldl",
+   "Tobacco"
+  ],
+  "logs": [
+   "Ldl"
+  ],
+  "p_shift": 0.001,
+  "p_ellip": 0.002,
+  "z": 12.935432931765247
+ },
+ {
+  "dataset": "spambase",
+  "n": 1000,
+  "minority": 394,
+  "vars": [
+   "55",
+   "56",
+   "54"
+  ],
+  "logs": [
+   "55",
+   "56",
+   "54"
+  ],
+  "p_shift": 0.001,
+  "p_ellip": 0.002,
+  "z": 15.52821109450016
+ },
+ {
+  "dataset": "spectf",
+  "n": 349,
+  "minority": 95,
+  "vars": [
+   "F20S",
+   "F21S",
+   "F13S"
+  ],
+  "logs": [],
+  "p_shift": 0.001,
+  "p_ellip": 0.002,
+  "z": 50.949865379472044
+ },
+ {
+  "dataset": "titanic",
+  "skip": "fewer than three continuous variables"
+ },
+ {
+  "dataset": "tokyo1",
+  "n": 959,
+  "minority": 346,
+  "vars": [
+   "io_wcancel",
+   "cpu_avg_user",
+   "io_bwrite"
+  ],
+  "logs": [
+   "io_wcancel",
+   "cpu_avg_user",
+   "io_bwrite"
+  ],
+  "p_shift": 0.001,
+  "p_ellip": 0.002,
+  "z": 88.28630736342463
+ }
+]

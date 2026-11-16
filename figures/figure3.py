@@ -1,0 +1,45 @@
+# Figure 3: one-dimensional projections, N(0,1) x Laplace(0,1) classes, delta = (2,2)
+import numpy as np
+from scipy import stats
+from figstyle import plt, C0, C1, INK, MUTED
+a,b=2.0,2.0
+f0=lambda x1,x2: stats.norm.pdf(x1)*0.5*np.exp(-np.abs(x2))
+fig=plt.figure(figsize=(6.4,3.5))
+gsl=fig.add_gridspec(1,1,left=0.07,right=0.40,top=0.88,bottom=0.21)
+gsr=fig.add_gridspec(2,2,left=0.47,right=0.99,top=0.78,bottom=0.28,wspace=0.18,hspace=0.9)
+ax=fig.add_subplot(gsl[0,0])
+g1=np.linspace(-3,5,400); g2=np.linspace(-3.5,5.5,400); X1,X2=np.meshgrid(g1,g2)
+lev=[0.005,0.02,0.05,0.1]
+ax.contour(X1,X2,f0(X1,X2),levels=lev,colors=C0,linewidths=0.8)
+ax.contour(X1,X2,f0(X1-a,X2-b),levels=lev,colors=C1,linewidths=0.9)
+x2=np.linspace(-3.5,5.5,600)
+ax.plot(a/2-(np.abs(x2)-np.abs(x2-b))/a,x2,color=INK,lw=1.6,label="Bayes")
+m=np.array([a/2,b/2]); w=np.array([a,b/2])
+ax.plot(m[0]-w[1]*(x2-m[1])/w[0],x2,color=MUTED,lw=1.3,ls="--",label=r"LDA ($26.6^\circ$)")
+ub=np.array([np.cos(np.radians(33.31)),np.sin(np.radians(33.31))])
+ax.plot(m[0]-ub[1]*(x2-m[1])/ub[0],x2,color=INK,lw=1.0,ls=":",label=r"best linear ($33.3^\circ$)")
+ax.plot(0,0,"o",color=C0,ms=4); ax.plot(a,b,"o",color=C1,ms=4)
+ax.annotate("class 0",(0,0),xytext=(-2.8,-2.9),color=INK,fontsize=8)
+ax.annotate("class 1",(a,b),xytext=(3.0,4.7),color=INK,fontsize=8)
+ax.set_xlim(-3,5); ax.set_ylim(-3.5,5.5); ax.set_aspect("equal")
+ax.set_xlabel(r"$x_1$"); ax.set_ylabel(r"$x_2$",labelpad=1)
+ax.legend(loc="upper center",bbox_to_anchor=(0.5,-0.16),ncol=3,frameon=False,fontsize=7,handlelength=2.0,columnspacing=0.8)
+ax.set_title(r"(a) $N(0,1)\otimes\mathrm{Laplace}(0,1)$, $\delta=(2,2)$",fontsize=8.5,loc="left",color=INK)
+for s in ("top","right"): ax.spines[s].set_visible(False)
+t=np.linspace(-12,12,4801); dt=t[1]-t[0]
+for k,th in enumerate([0,30,60,90]):
+    c,s=np.cos(np.radians(th)),np.sin(np.radians(th))
+    if abs(c)<1e-9: p=stats.laplace.pdf(t,scale=s)
+    elif abs(s)<1e-9: p=stats.norm.pdf(t,scale=c)
+    else: p=np.convolve(stats.norm.pdf(t,scale=c),stats.laplace.pdf(t,scale=s),mode="same")*dt
+    sh=c*a+s*b; p1=np.interp(t-sh,t,p,left=0,right=0)
+    axp=fig.add_subplot(gsr[k//2,k%2])
+    axp.plot(t,p,color=C0,lw=1.0)
+    axp.plot(t,p1,color=C1,lw=1.0)
+    axp.axvline(sh/2,color=INK,lw=0.9,ls=":")
+    axp.set_xlim(-5,7); axp.set_yticks([]); axp.set_ylim(0,None)
+    axp.set_title(rf"direction ${th}^\circ$",fontsize=8,loc="left",color=INK)
+    axp.set_xlabel(r"$u^\top x$",fontsize=7.5,labelpad=1)
+    for sp in ("top","right","left"): axp.spines[sp].set_visible(False)
+fig.text(0.47,ax.get_position().y1+0.012,"(b) one-dimensional projections",fontsize=8.5,color=INK,va="bottom")
+fig.savefig("figure3.pdf")
