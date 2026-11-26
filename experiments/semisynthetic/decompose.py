@@ -11,6 +11,7 @@ all errors are evaluated on an independent sample of 10^6 points; the selection 
 The LDA direction is the one of evaluate.py. Writes results/decomposition.json."""
 import os, sys, json
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", ".."))
+WORLDS = os.environ.get("WORLDS_DIR", os.path.join(HERE, "worlds"))
 import numpy as np
 from ldaopt import LogConcaveND
 from build_worlds import DATASETS
@@ -33,7 +34,7 @@ def errors(U, Z0, delta, chunk=200):
 
 def best_direction(Z0, delta, rng):
     U = fibonacci(20000); U = U[U @ delta > 0]
-    e = errors(U, Z0[:200000], delta); u = U[np.argmin(e)]; best = errors(u[None], Z0, delta)[0]; step = 0.08
+    e = errors(U, Z0[:min(200000, len(Z0))], delta); u = U[np.argmin(e)]; best = errors(u[None], Z0, delta)[0]; step = 0.08
     for _ in range(7):                                   # local refinement on the full selection sample
         C = u + step * rng.standard_normal((600, 3)); C /= np.linalg.norm(C, axis=1, keepdims=True)
         C = np.vstack([u, C]); ec = errors(C, Z0, delta)
@@ -42,13 +43,13 @@ def best_direction(Z0, delta, rng):
     return u, best
 
 
-def decompose(name):
-    W = np.load(os.path.join(HERE, "worlds", f"{name}.npz"))
+def decompose(name, M=M, n_eq=100000, n_cov=400000):
+    W = np.load(os.path.join(WORLDS, f"{name}.npz"))
     f = LogConcaveND.from_values(W["X"], W["logf"]); delta = W["delta"]
     # LDA direction exactly as in evaluate.py (equal priors)
-    rng = np.random.default_rng(7); N = 100000
+    rng = np.random.default_rng(7); N = n_eq
     f.sample(N, rng); f.sample(N, rng)
-    S = np.cov(f.sample(400000, rng).T); w = np.linalg.solve(S, delta); w /= np.linalg.norm(w)
+    S = np.cov(f.sample(n_cov, rng).T); w = np.linalg.solve(S, delta); w /= np.linalg.norm(w)
     # selection and evaluation samples of class 0, 10^6 points each
     g = np.random.default_rng(21); A0 = f.sample(M, g); T0 = f.sample(M, g)
     with np.errstate(invalid="ignore", divide="ignore"):

@@ -32,6 +32,21 @@ def energy_shift_test(X, y, B=199, rng=None):
     return t0, (cnt + 1) / (B + 1)
 
 
+def energy_homogeneity(X, y, B=999, rng=None):
+    """Permutation test of a common shape and size-free distance from it.
+
+    Returns (T, p, H_c): the energy statistic T, its permutation p-value, and the coefficient of
+    inhomogeneity H = T / (2 * mean distance between the two groups), corrected for its bias by
+    subtracting the mean of T under permutation. H lies in [0, 1] and its population version is
+    zero exactly when the two residual distributions coincide (Szekely and Rizzo)."""
+    rng = rng if rng is not None else np.random.default_rng(0)
+    R, g = _prep(X, y)
+    a, b = g == 0, g == 1; A = R[a] - R[a].mean(0); Bm = R[b] - R[b].mean(0)
+    cross = np.sqrt(((A[:, None, :] - Bm[None, :, :]) ** 2).sum(-1)).mean()
+    t0 = _energy(R, g); T = np.array([_energy(R, rng.permutation(g)) for _ in range(B)])
+    return float(t0), float((np.sum(T >= t0) + 1) / (B + 1)), float((t0 - T.mean()) / (2 * cross))
+
+
 def energy_z(X, y, B=199, rng=None):
     """Energy statistic standardized by its permutation distribution (Section 5.3)."""
     rng = rng if rng is not None else np.random.default_rng(0)
