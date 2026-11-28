@@ -20,7 +20,7 @@ The results in the paper were computed with Python 3.13, NumPy 2.5, SciPy 1.18 a
 | `ldaopt/logconcave.py` | Log-concave maximum likelihood estimator in R^d (Cule, Samworth and Stewart, 2010), with exact sampling |
 | `ldaopt/pmlb.py` | Selection and preparation of the PMLB data sets |
 | `experiments/screening` | Section 5.3: tests and standardized statistics on the 20 PMLB data sets |
-| `experiments/semisynthetic` | Section 5.3: estimated shapes, Table 2 and the extreme case |
+| `experiments/semisynthetic` | Section 5.3: estimated shapes, Table 1 and the extreme case |
 | `experiments/power` | Section 5.2: power study of the two diagnostics |
 | `figures` | One script per figure of the paper |
 | `data` | PMLB metadata; the data sets are downloaded on first use |
@@ -33,10 +33,13 @@ The results in the paper were computed with Python 3.13, NumPy 2.5, SciPy 1.18 a
 | Figure 7 and Section 5.2 | `experiments/power/`: run `power.ipynb`, then `figures/`: `python figure7.py` | 1–2 h on 8 cores |
 | Section 5.3, screening | `experiments/screening/`: `python run_screening.py` | about 15 min |
 | Section 5.3, shapes | `experiments/semisynthetic/`: `python build_worlds.py` | about 1 h per data set |
-| Table 2 and the extreme case | `experiments/semisynthetic/`: `python evaluate.py` | about 20 min |
+| Extreme case (`dis`, equal priors) | `experiments/semisynthetic/`: `python evaluate.py` | about 20 min |
+| Table 1, equal priors: direction and nonlinearity error | `experiments/semisynthetic/`: `python decompose.py` | about 30 min |
+| Table 1, observed priors: threshold, direction and nonlinearity error | `experiments/semisynthetic/`: `python decompose_priors.py` | about 9 min |
+| Table 1, sample LDA | `experiments/semisynthetic/`: `python sample_lda.py` | about 10 min |
 
-The estimated shapes used in the paper are included in `experiments/semisynthetic/worlds`, so `evaluate.py`
-reproduces Table 2 without refitting them. All random seeds are fixed. The results of every experiment are
+The estimated shapes used in the paper are included in `experiments/semisynthetic/worlds`, so the scripts
+reproduce Table 1 without refitting them. All random seeds are fixed. The results of every experiment are
 in the `results` folder next to its script.
 
 ## Data
