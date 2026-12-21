@@ -1,13 +1,30 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the paper."
 title: "Code for: When is linear discriminant analysis Bayes-optimal? Exact conditions under location shifts"
+type: software
 authors:
-  - name: "The authors"
+  - family-names: Guarracino
+    given-names: Mario R.
+    affiliation: "Department of Economics and Law, University of Cassino and Southern Lazio, Campus La Folcara, Cassino, 03043, Italy"
+  - family-names: Bernhardt
+    given-names: Brian D.
+    affiliation: "Department of Economics and Law, University of Cassino and Southern Lazio, Campus La Folcara, Cassino, 03043, Italy"
+  - family-names: Porzio
+    given-names: Giovanni C.
+    affiliation: "Department of Economics and Law, University of Cassino and Southern Lazio, Campus La Folcara, Cassino, 03043, Italy"
+version: 1.0.1
+date-released: 2026-12-21
 license: MIT
+repository-code: "https://github.com/marioguarracino/lda-optimality-code"
 preferred-citation:
   type: article
   title: "When is linear discriminant analysis Bayes-optimal? Exact conditions under location shifts"
   authors:
-    - name: "The authors"
+    - family-names: Guarracino
+      given-names: Mario R.
+    - family-names: Bernhardt
+      given-names: Brian D.
+    - family-names: Porzio
+      given-names: Giovanni C.
   journal: "Submitted"
   year: 2026
